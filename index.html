@@ -1,105 +1,227 @@
- /* Design By Silwester */ 
-<!DOCTYPE html>
-<html lang="en">
- <head> 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free WIFI</title>
-  <style>
-    body{
-        /* 1. set the background to a liner gradinat from black and white */
-        background: linear-gradient(to top, #0154b3, #01060e);
-        /*Ensure the background converse the full height of the screen */
-        margin: 0;
-        height: 100vh;
-    }
-    /* 2. Box content style */
-    .container-box {
-        /* The box - positioned to the exact center of the whole page */ 
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        /* This shift ensure the CENTER of the box align with the center of the page */
-        transform: translate(-50%, -50%);
+<!doctype html><html>
+  <head>
+    <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+  </head>
+  <body>
+<title>WiFi welcome</title>
+<meta name="claude:search" content="A welcome / landing screen for a guest WiFi captive portal, before the registration form. Shows a welcome message, what information will be collected, a link to rules and regulations, and a Continue button to the registration page. Same dark network-glow theme as the WiFi registration form, with a floating contact logo. Resembles a captive portal splash screen.">
+<style>
+  /* Layout concept: a single centered welcome card on a deep night-sky gradient,
+     matching the registration page's signal-ring motif and accent glow. */
+  :root{
+    --bg-top:#060b16;
+    --bg-bottom:#0a1f3d;
+    --card-bg:#101b2dee;
+    --card-border:#223252;
+    --text:#e7edf5;
+    --text-dim:#92a2bc;
+    --accent:#4fd1c5;
+    --accent-strong:#2fb8ab;
+    --accent-contrast:#04221f;
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+    --font-display:'Space Grotesk',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    color-scheme: dark;
+  }
 
-        background-color: #356296fd;
-        padding: 40px;
-        border-radius: 12px;
-        /* shadow makes the box "pop" off the gradient background */
-        box-shadow: 0 8px 32px rgb(0, 0, 0,.25);
-        text-align: center;
-        max-width: 400px;
-        width: 90%;
-    }
-    .container-box h2 {
-        margin-top: 0;
-        color: #ffffff;
-    }
-    .container-box p {
-        color: #d7dba0;
-        margin-bottom: 30px;
-    }
-    /* Button style */
-    .contonue-btn {
-        display: inline-block;
-        text-decoration: none;
-        background-color: #4ba2c4;
-        color: #ffffff;
-        padding: 12px 30px;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 6px;
-        transition: background-color 0.3s ease, transform 0.2s ease;
-    }
-    /*Hover effect */
-    .contonue-btn:hover {
-        background-color: #007fd9;
-        transform: translateY(-2px);
-    }
-    /* containe that fixed the logo to the bottom right corner */
-    .floating-logo-container {
-        position: fixed; 
-        bottom: 20px;    /* distance from bottom */
-        right: 20px;
-        z-index: 9999;  /* keep it on top of other element */
-        display: block;
-    }
-    /* styling for the circular logo with shadow */
-    .floating-logo {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* drop shadow effect */
+  *{box-sizing:border-box}
 
-        /* smooth transition for hover effect */
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    /* hover "pop-up" effect */
-    .floating-logo-container:hover .floating-logo {
-        transform: translateY(-6px) scale(1.08);   /* slightly moves up an grown */
-        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
-    }
-  </style>
- </head>
- <body>
-    <h1><center><span style="color: rgb(255, 255, 255);">Register for Network</span></center></h1>
-    <h1><center><span style="color: rgb(153, 152, 152);">~~~O_O~~~</span></center></h1>
-    <div class="container-box">
-        <h2>WELCOME</h2>
-        <p>
-            We collect some information to handle our service.<br>
-            Click the button below to proceed to the registation.<br>
-            By clicking the Continue button you accept all<br>
-            <a href="https://hrlibrary.umn.edu/research/srilanka/legalsystem.html">Rules and Regulations</a>
-        </p>
+  body{
+    min-height:100%;
+    background:
+      radial-gradient(60rem 60rem at 50% -10%, #12345f66, transparent 60%),
+      linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    background-attachment:fixed;
+    font-family:var(--font-body);
+    color:var(--text);
+    padding-block:48px;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow-x:hidden;
+  }
 
-        <a href="https://ddulshan315.github.io/freewifi2/" class="contonue-btn">Continue</a>
-    </div>
+  /* faint concentric signal rings behind the card, same as the registration page */
+  body::after{
+    content:"";
+    position:fixed;
+    top:50%; left:50%;
+    width:140vmax; height:140vmax;
+    transform:translate(-50%,-50%);
+    background:
+      repeating-radial-gradient(circle,
+        transparent 0 68px,
+        #4fd1c512 69px 70px,
+        transparent 71px 138px);
+    pointer-events:none;
+    z-index:0;
+  }
 
-    <a href="https://t.me/silwestercom" class="floating-logo-container" aria-label="logo">
-        <img src="photo_2026-03-28_12-37-54.jpg" alt="company logo" class="floating-logo">
-    </a>    
- </body>
- </html>
-  
+  .eyebrow{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--accent);
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  .eyebrow .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    animation:pulse 2.2s ease-out infinite;
+  }
+
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(79,209,197,.55)}
+    70%{box-shadow:0 0 0 10px rgba(79,209,197,0)}
+    100%{box-shadow:0 0 0 0 rgba(79,209,197,0)}
+  }
+
+  h1{
+    position:relative;
+    z-index:1;
+    font-family:var(--font-display);
+    font-size:clamp(26px,5vw,34px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    text-align:center;
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+
+  .signal{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    color:var(--text-dim);
+    font-family:var(--font-display);
+    letter-spacing:.3em;
+    font-size:13px;
+    margin:0 0 28px;
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:420px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:34px 30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(6px);
+    text-align:center;
+  }
+
+  .card h2{
+    margin:0 0 14px;
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:.04em;
+    color:var(--text);
+  }
+
+  .card p{
+    margin:0 0 28px;
+    font-size:14px;
+    line-height:1.7;
+    color:var(--text-dim);
+  }
+
+  .card p a{
+    color:var(--accent);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+
+  .continue-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color:var(--accent-contrast);
+    padding:13px 34px;
+    font-size:15px;
+    font-family:var(--font-display);
+    font-weight:700;
+    letter-spacing:.01em;
+    border-radius:9px;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+
+  .continue-btn:hover{
+    filter:brightness(1.06);
+    transform:translateY(-1px);
+    box-shadow:0 10px 24px rgba(79,209,197,.25);
+  }
+
+  .continue-btn:active{
+    transform:translateY(0);
+  }
+
+  .floating-logo-container{
+    position:fixed;
+    bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    right:calc(20px + env(safe-area-inset-right,0px));
+    z-index:20;
+  }
+
+  .floating-logo{
+    display:block;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--card-border);
+    box-shadow:0 6px 18px rgba(0,0,0,.4);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  .floating-logo-container:hover .floating-logo{
+    transform:translateY(-5px) scale(1.07);
+    box-shadow:0 14px 28px rgba(0,0,0,.5);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .dot{animation:none}
+    .continue-btn, .floating-logo{transition:none}
+  }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<div class="eyebrow"><span class="dot"></span> Guest network</div>
+<h1>Register for network</h1>
+<p class="signal">~ ~ ~ O_O ~ ~ ~</p>
+
+<div class="card">
+  <h2>Welcome</h2>
+  <p>
+    We collect some information to handle our service.<br>
+    Click the button below to proceed to the registration.<br>
+    By clicking Continue you accept all
+    <a href="https://hrlibrary.umn.edu/research/srilanka/legalsystem.html" target="_blank" rel="noopener">rules and regulations</a>.
+  </p>
+
+  <a href="https://ddulshan315.github.io/freewifi2/" class="continue-btn">Continue</a>
+</div>
+
+<a href="https://t.me/silwestercom" class="floating-logo-container" aria-label="Contact on Telegram" target="_blank" rel="noopener">
+  <img src="https://github.com/ddulshan315/freewifi/blob/main/photo_2026-03-28_12-37-54.jpg?raw=true" alt="Company logo" class="floating-logo">
+</a>
+
+</body></html>
